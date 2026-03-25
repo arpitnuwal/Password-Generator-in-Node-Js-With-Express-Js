@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Generator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+        }
+
+        input, button {
+            margin: 8px 0;
+            padding: 10px;
+            width: 100%;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🔐 Password Generator</h2>
+
+    <input type="number" id="length" value="12">
+
+    <label><input type="checkbox" id="uppercase" checked> Uppercase</label><br>
+    <label><input type="checkbox" id="lowercase" checked> Lowercase</label><br>
+    <label><input type="checkbox" id="numbers" checked> Numbers</label><br>
+    <label><input type="checkbox" id="symbols" checked> Symbols</label><br>
+
+    <button onclick="generate()">Generate</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+async function generate() {
+    const data = {
+        length: document.getElementById('length').value,
+        uppercase: document.getElementById('uppercase').checked,
+        lowercase: document.getElementById('lowercase').checked,
+        numbers: document.getElementById('numbers').checked,
+        symbols: document.getElementById('symbols').checked
+    };
+
+    const res = await fetch('/generate-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+    document.getElementById('result').innerText = result.password;
+}
+</script>
+
+</body>
+</html>
